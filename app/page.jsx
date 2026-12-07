@@ -40,7 +40,7 @@ export const revalidate = 3600;
 export const metadata = {
   title: "Buy Power Banks, Wearables, Chargers & Tech in Nigeria | FIL Store Online",
   description: "Shop original power banks, wireless earbuds, phone chargers & tech accessories online in Nigeria. Best prices, fast delivery in Lagos, Abuja, Port Harcourt. Pay on delivery available. Trusted online tech store.",
-  keywords: "buy power bank online Nigeria, power bank price in Nigeria, wireless earbuds Nigeria, phone charger Nigeria, buy tech accessories online Nigeria, pay on delivery Nigeria, fast delivery Lagos, original power bank Nigeria",
+  keywords: "best power bank in Nigeria, #1 best selling power bank in Nigeria, best selling power banks Nigeria, buy power bank online Nigeria, power bank price in Nigeria, original power bank Nigeria, magnetic power bank Nigeria, 20000mAh power bank price in Nigeria, power bank for NEPA outage, best online tech store in Nigeria, wireless earbuds Nigeria, phone charger Nigeria, buy tech accessories online Nigeria, fast delivery Lagos, gadget store Lagos",
   openGraph: {
     title: "Buy Power Banks, Wearables, Chargers & Tech in Nigeria | FIL Store Online",
     description: "Shop original power banks, wireless earbuds, phone chargers & tech accessories online in Nigeria. Best prices, fast delivery in Lagos, Abuja, Port Harcourt. Pay on delivery available.",
