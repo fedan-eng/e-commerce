@@ -5,7 +5,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import dynamic from 'next/dynamic';
 import { AnimatePresence } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Maximize2, Quote } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Maximize2, MoreVertical, Phone, Quote, User, Video } from 'lucide-react';
 import { enterFullscreen } from './creatorsShared';
 
 // The full-screen viewer only downloads when someone taps a screenshot
@@ -23,7 +23,7 @@ const SAMPLE_CHATS = Array.from({ length: SAMPLE_SCREENSHOTS.length * 3 }, (_, i
 }));
 
 // Bubble colours, cycled across the cards
-const BUBBLES = ['#D1FADF', '#DCEEFF', '#E4DEFF'];
+const BUBBLES = ['#D1FADF', '#FEF0C7', '#DCEEFF'];
 
 // Admin links can point at any host; only optimise the ones next.config allows
 const OPTIMISED_HOSTS = [
@@ -150,10 +150,11 @@ export default function WhatsAppReviews({
         <div
           ref={scrollRef}
           onScroll={updateBar}
-          className="flex-1 min-w-0 flex gap-3 sm:gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-7 sm:pb-10 -mx-4 px-4 scroll-px-4 sm:mx-0 sm:px-0 sm:scroll-px-0"
+          className="flex-1 min-w-0 flex gap-3 sm:gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2 sm:pb-4 -mx-4 px-4 scroll-px-4 sm:mx-0 sm:px-0 sm:scroll-px-0"
         >
           {chats.map((chat, i) => (
-            <div key={chat.id} className="relative flex-none w-[40vw] max-w-[210px] sm:max-w-none sm:w-[250px] snap-start">
+            <div key={chat.id} className="flex-none w-[62vw] max-w-[240px] sm:max-w-none sm:w-[260px] snap-start">
+              <div className="relative">
               <button
                 type="button"
                 onClick={() => openViewer(i)}
@@ -161,18 +162,31 @@ export default function WhatsAppReviews({
                 className="group block w-full text-left rounded-[18px] sm:rounded-[24px] p-1.5 sm:p-2.5"
                 style={{ backgroundColor: chat.bubble }}
               >
-                <div className="relative aspect-[5/6] rounded-[12px] sm:rounded-[16px] overflow-hidden bg-[#0B141A]">
+                <div className="rounded-[12px] sm:rounded-[16px] overflow-hidden bg-[#0B141A]">
+                {/* WhatsApp chat header (the screenshots are cropped below it) */}
+                <div className="flex items-center gap-1.5 sm:gap-2 bg-[#1F2C34] px-2 py-1.5 sm:px-3 sm:py-2 text-white">
+                  <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" strokeWidth={2} />
+                  <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#6B7C85] flex items-center justify-center shrink-0">
+                    <User className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#CFD8DC]" strokeWidth={2} />
+                  </span>
+                  <span className="flex-1 min-w-0 truncate text-[11px] sm:text-[13px] font-medium">FIL customer</span>
+                  <Video className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" strokeWidth={2} />
+                  <Phone className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 ml-1" strokeWidth={2} />
+                  <MoreVertical className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" strokeWidth={2} />
+                </div>
+                <div className="relative aspect-[5/6]">
                   <Image
                     src={chat.src}
                     alt="WhatsApp chat with a FIL customer"
                     fill
-                    sizes="(max-width: 640px) 40vw, 250px"
+                    sizes="(max-width: 640px) 62vw, 260px"
                     unoptimized={!canOptimise(chat.src)}
                     className="object-cover object-top"
                   />
-                  <span className="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/45 backdrop-blur-sm flex items-center justify-center opacity-80 group-hover:opacity-100 transition-opacity">
+                  <span className="absolute bottom-2 right-2 w-7 h-7 rounded-full bg-black/45 backdrop-blur-sm flex items-center justify-center opacity-80 group-hover:opacity-100 transition-opacity">
                     <Maximize2 className="w-3.5 h-3.5 text-white" strokeWidth={2.5} />
                   </span>
+                </div>
                 </div>
               </button>
 
@@ -182,6 +196,18 @@ export default function WhatsAppReviews({
                 className="absolute left-5 -bottom-[18px] w-5 h-5 sm:left-7 sm:-bottom-[26px] sm:w-7 sm:h-7"
                 style={{ backgroundColor: chat.bubble, clipPath: 'polygon(0 0, 100% 0, 0 100%)' }}
               />
+              </div>
+
+              {/* Who sent it */}
+              <div className="flex items-center gap-3 mt-7 sm:mt-10">
+                <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white flex items-center justify-center shrink-0 shadow-sm">
+                  <User className="w-4 h-4 sm:w-5 sm:h-5 text-[#004328]" strokeWidth={1.75} />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[14px] sm:text-[15px] font-semibold text-[#004328] leading-tight">FIL customer</p>
+                  <p className="text-[12px] sm:text-[13px] text-gray-500 mt-0.5">via WhatsApp</p>
+                </div>
+              </div>
             </div>
           ))}
         </div>
