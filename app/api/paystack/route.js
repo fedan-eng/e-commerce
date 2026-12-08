@@ -104,6 +104,7 @@ export async function POST(req) {
           email: email,
           amount: Math.round(total * 100),
           currency: "NGN",
+          channels: ["bank", "bank_transfer", "ussd", "qr", "mobile_money", "eft"], // Exclude card payment only
           metadata: {
             referralCode,
             cartItems: priced.items,
@@ -262,6 +263,7 @@ export async function POST(req) {
         email: email, // sanitized email
         amount: Math.round(total * 100), // in kobo
         currency: "NGN",
+        channels: ["bank_transfer", "bank", "ussd"], // Exclude card payment
         reference,
         // Still sent as a fallback and for the Paystack dashboard
         metadata: checkout,
