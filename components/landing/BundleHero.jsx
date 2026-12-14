@@ -80,7 +80,10 @@ export default function BundleHero({ bundle, priority = false, active = true }) 
   const pieces = count > 1 ? count : null;
   const original = bundle.originalPrice > bundle.price ? bundle.originalPrice : null;
   const Heading = priority ? motion.h1 : motion.h2;
-  const art = bundle.heroImage || bundle.image; // the slide art, else the card art
+  // Bump this whenever you replace an image on Cloudflare under the same name
+  const ART_VERSION = 3;
+  const rawArt = bundle.heroImage || bundle.image; // the slide art, else the card art
+  const art = rawArt && `${rawArt}${rawArt.includes("?") ? "&" : "?"}v=${ART_VERSION}`;
   const state = active || still ? "show" : "hide";
 
   // Desktop: the art leans towards the mouse
