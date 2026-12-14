@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { removeFromCart, updateQuantity, updateColor } from "@/store/features/cartSlice";
 import { EmptyCart } from "@/components/cart/CartParts";
 import CheckoutModal from "@/components/checkout/CheckoutModal";
+import { useHolidayCheckout } from "@/components/cart/HolidayCheckoutGate";
 import CartLineItem from "./components/CartLineItem";
 import OrderSummary from "./components/OrderSummary";
 import useCartColorOptions from "./useCartColorOptions";
@@ -37,6 +38,11 @@ export default function CartPage() {
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   useEffect(() => setMounted(true), []);
 
+  const { startCheckout, holidayGate } = useHolidayCheckout(() => {
+    trackBeginCheckout(items, subTotal);
+    setCheckoutOpen(true);
+  });
+
   const subTotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
   const pieceCount = cartPieceCount(items); // a bundle of 3 counts as 3 in the summary
@@ -52,12 +58,6 @@ export default function CartPage() {
     const colorData = colorsById[item._id]?.find((c) => c.name === newColor);
     if (colorData?.inStock === false) return;
     dispatch(updateColor({ _id: item._id, oldColor: item.color, newColor, newImage: colorData?.images?.[0] || item.image }));
-  };
-
-  const startCheckout = () => {
-    trackBeginCheckout(items, subTotal);
-    // Checkout's own Contact and Delivery steps collect missing details and save them to the account
-    setCheckoutOpen(true);
   };
 
   if (!mounted) return null;
@@ -101,6 +101,7 @@ export default function CartPage() {
       )}
 
       {checkoutOpen && <CheckoutModal onClose={() => setCheckoutOpen(false)} />}
+      {holidayGate}
     </div>
   );
 }

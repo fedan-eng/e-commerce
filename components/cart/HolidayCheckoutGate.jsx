@@ -61,7 +61,7 @@ export function useHolidayCheckout(openCheckout) {
 
   // step is only set after a click, so document exists here
   const holidayGate = step && createPortal(
-    <div className="fixed inset-0 z-[200] flex items-end justify-center bg-black/50 p-4 sm:items-center" onClick={close}>
+    <div className="fixed inset-0 z-[300] flex items-end justify-center bg-black/50 p-4 sm:items-center" onClick={close}>
       <div
         role="dialog"
         aria-modal="true"
