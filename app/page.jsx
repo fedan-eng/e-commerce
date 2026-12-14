@@ -20,6 +20,7 @@ import { getFeaturedProducts, getLiveBundles } from "@/lib/products";
 import BlackFridayHero from "@/components/blackfriday/BlackFridayHero";
 import FlashDeals from "@/components/blackfriday/FlashDeals";
 import XmasLine from "@/components/XmasLine";
+import { blackFridayPhase } from "@/lib/blackFriday";
 import { getDealCards } from "@/lib/deals";
 import { connectDB } from "@/lib/db";
 
