@@ -6,6 +6,7 @@ import { motion, AnimatePresence, useDragControls } from "framer-motion";
 import { closeCart, dismissBanner } from "@/store/features/cartUISlice";
 import { removeFromCart, updateQuantity } from "@/store/features/cartSlice";
 import { CartHeader, AddedBanner, DeliveryNote, CartItemList, CartSummary, EmptyCart } from "./CartParts";
+import { useHolidayCheckout } from "./HolidayCheckoutGate";
 
 export default function CartBottomSheet() {
   const dispatch = useDispatch();
@@ -16,6 +17,8 @@ export default function CartBottomSheet() {
   const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
   const close = () => dispatch(closeCart());
+
+  const { startCheckout, holidayGate } = useHolidayCheckout(close);
 
   // Auto-dismiss "Added to your cart" after 3s
   useEffect(() => {
@@ -94,10 +97,11 @@ export default function CartBottomSheet() {
 
             {cartItems.length > 0 && (
               <div className="shrink-0 border-t border-[#EEF3EF] bg-white px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4">
-                <CartSummary subtotal={subtotal} totalItems={totalItems} onClose={close} />
+                <CartSummary subtotal={subtotal} totalItems={totalItems} onClose={close} onCheckout={startCheckout} />
               </div>
             )}
           </motion.div>
+          {holidayGate}
         </>
       )}
     </AnimatePresence>

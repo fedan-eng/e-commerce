@@ -141,7 +141,11 @@ export function CartItemList({ items, onQtyChange, onRemove }) {
   );
 }
 
-export function CartSummary({ subtotal, totalItems, onClose }) {
+export function CartSummary({ subtotal, totalItems, onClose, onCheckout }) {
+  const handleCheckout = () => {
+    if (onCheckout) onCheckout();
+    else onClose(); // fallback: just close cart and navigate
+  };
   return (
     <div className="space-y-4">
       <div className="flex items-end justify-between">
@@ -153,7 +157,7 @@ export function CartSummary({ subtotal, totalItems, onClose }) {
       </div>
       <Link
         href="/cart"
-        onClick={onClose}
+        onClick={handleCheckout}
         className="flex w-full items-center justify-center gap-2 rounded-full bg-[#004328] py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-black active:scale-[0.99]"
       >
         Checkout ({totalItems})
