@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import {
   Menu, X, ChevronDown, ChevronUp,
-  ShoppingCart, HelpCircle, User,
+  ShoppingCart, HelpCircle, User, Snowflake,
 } from "lucide-react";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
@@ -81,10 +81,12 @@ export default function Navbar() {
         {/* Black Friday strip while it's on; the usual delivery note otherwise */}
         <BlackFridayBar
           fallback={
-            <div className="w-full bg-[#c6e8b9] py-[8px] flex justify-center items-center px-4">
-              <span className="text-[#1a1a1a] text-[12px] font-medium text-center tracking-tight">
+            <div className="flex w-full items-center justify-between gap-3 bg-[#0d4a35] px-4 py-2.5 sm:justify-center sm:gap-6">
+              <Snowflake aria-hidden size={16} strokeWidth={1.5} className="shrink-0 text-[#f5d67b]" />
+              <span className="max-w-[260px] text-center text-[12px] font-semibold leading-snug text-white sm:max-w-none">
                 All deliveries in Lagos are free on Thursday but express deliveries are priced
               </span>
+              <Snowflake aria-hidden size={16} strokeWidth={1.5} className="shrink-0 text-[#f5d67b]" />
             </div>
           }
         />
@@ -97,11 +99,11 @@ export default function Navbar() {
             <div className="flex-1 flex justify-start">
               <Link href="/" className="flex items-center flex-shrink-0">
                 <Image
-                  width={64} height={30}
+                  width={84} height={40}
                   alt="FIL"
-                  src="/fillogo.png"
+                  src="/fillogoxmas.png"
                   priority
-                  className="h-auto w-auto"
+                  className="h-10 w-auto"
                 />
               </Link>
             </div>

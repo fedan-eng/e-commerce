@@ -19,7 +19,7 @@ import { getWhatsAppReviews } from "@/lib/whatsappReviews";
 import { getFeaturedProducts, getLiveBundles } from "@/lib/products";
 import BlackFridayHero from "@/components/blackfriday/BlackFridayHero";
 import FlashDeals from "@/components/blackfriday/FlashDeals";
-import { blackFridayPhase } from "@/lib/blackFriday";
+import XmasLine from "@/components/XmasLine";
 import { getDealCards } from "@/lib/deals";
 import { connectDB } from "@/lib/db";
 
@@ -207,10 +207,13 @@ const page = async () => {
       <BundleHeroCarousel bundles={combos} />
       <Marquee/>
       <StoryHero />
+      <XmasLine />
       <ComboDeals bundles={combos} />
       <NeedsPower/>
       <BestSellers initialProducts={featuredProducts}/>
+      <XmasLine />
       <WhatsAppReviews chats={reviewChats}/>
+      <XmasLine />
       {/* <VideoAnimation/> */}
       <MadeFor/>
       <Anniversary/>
