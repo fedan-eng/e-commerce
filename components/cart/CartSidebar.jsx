@@ -6,7 +6,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { closeCart, dismissBanner } from "@/store/features/cartUISlice";
 import { removeFromCart, updateQuantity } from "@/store/features/cartSlice";
 import { CartHeader, AddedBanner, DeliveryNote, CartItemList, CartSummary, EmptyCart } from "./CartParts";
-import { useHolidayCheckout } from "./HolidayCheckoutGate";
 
 export default function CartSidebar() {
   const dispatch = useDispatch();
@@ -16,8 +15,6 @@ export default function CartSidebar() {
   const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
   const close = () => dispatch(closeCart());
-
-  const { startCheckout, holidayGate } = useHolidayCheckout(close);
 
   // Auto-dismiss "Added to your cart" after 3s
   useEffect(() => {
@@ -90,11 +87,10 @@ export default function CartSidebar() {
 
             {cartItems.length > 0 && (
               <div className="shrink-0 border-t border-[#EEF3EF] bg-white px-6 pb-6 pt-5">
-                <CartSummary subtotal={subtotal} totalItems={totalItems} onClose={close} onCheckout={startCheckout} />
+                <CartSummary subtotal={subtotal} totalItems={totalItems} onClose={close} />
               </div>
             )}
           </motion.aside>
-          {holidayGate}
         </>
       )}
     </AnimatePresence>
