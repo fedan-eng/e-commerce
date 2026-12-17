@@ -105,8 +105,6 @@ export default function CheckoutModal({ onClose, buyNowItem }) {
   const { preferences, status } = useCookieConsent();
   const { trackInitiateCheckout } = useMetaPixelEvent();
 
-  const { startCheckout: startHolidayCheckout, holidayGate } = useHolidayCheckout(handlePlaceOrder);
-
   const [step, setStep] = useState(1);
   const [discount, setDiscount] = useState(0);
   const [promoCode, setPromoCode] = useState(null);
@@ -199,6 +197,8 @@ export default function CheckoutModal({ onClose, buyNowItem }) {
   const freeNotice = freeSwitched && promoCode
     ? `Free delivery isn't available with promo codes, so we've switched you to Regular delivery (+${formatAmount(deliveryFee)}).`
     : null;
+
+  const { startCheckout: startHolidayCheckout, holidayGate } = useHolidayCheckout(handlePlaceOrder);
 
   const handlePlaceOrder = async () => {
     if (!isValidEmail(values.email) || !isValidPhone(values.phone)) {
