@@ -251,6 +251,8 @@ export default function CheckoutModal({ onClose, buyNowItem }) {
     setSubmitting(false);
   };
 
+  const { startCheckout: startHolidayCheckout, holidayGate } = useHolidayCheckout(handlePlaceOrder);
+
   const footer = (
     <div className="flex gap-3">
       {step > 1 && (
