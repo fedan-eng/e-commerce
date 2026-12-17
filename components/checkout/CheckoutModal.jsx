@@ -198,8 +198,6 @@ export default function CheckoutModal({ onClose, buyNowItem }) {
     ? `Free delivery isn't available with promo codes, so we've switched you to Regular delivery (+${formatAmount(deliveryFee)}).`
     : null;
 
-  const { startCheckout: startHolidayCheckout, holidayGate } = useHolidayCheckout(handlePlaceOrder);
-
   const handlePlaceOrder = async () => {
     if (!isValidEmail(values.email) || !isValidPhone(values.phone)) {
       toast.error("Please check your email and phone number.");
