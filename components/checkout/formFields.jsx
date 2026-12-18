@@ -56,7 +56,7 @@ export function TextAreaField({ form, name, label, required, optional, className
   );
 }
 
-export function RegionField({ form, className, holidayMode = false }) {
+export function RegionField({ form, className }) {
   const error = form.errors.region;
   return (
     <Field label="Region" htmlFor="region" required error={error} className={className}>
@@ -66,7 +66,6 @@ export function RegionField({ form, className, holidayMode = false }) {
           value={form.values.region}
           onChange={(region) => form.setValue("region", region)}
           className={`${inputClass(error)} cursor-pointer appearance-none pr-10`}
-          holidayMode={holidayMode}
         />
         <ChevronDown size={16} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-forest" />
       </div>

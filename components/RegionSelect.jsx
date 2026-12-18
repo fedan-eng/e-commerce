@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { isHolidayBreak } from "@/components/cart/HolidayCheckoutGate";
 
 const DEFAULT_CLASS = "block bg-[#f6f6f6] mt-2 px-3 py-3 rounded-md outline-0 w-full text-sm";
 
-export default function RegionSelect({ value, onChange, disabled, id, className = DEFAULT_CLASS, holidayMode = false }) {
+export default function RegionSelect({ value, onChange, disabled, id, className = DEFAULT_CLASS }) {
   const [regions, setRegions] = useState([]);
 
   useEffect(() => {
@@ -39,15 +38,7 @@ export default function RegionSelect({ value, onChange, disabled, id, className 
       className={className}
     >
       <option value="">-- Select Region --</option>
-      {regions
-        .filter((region) => {
-          // During holiday break, only show Lagos regions
-          if (holidayMode && isHolidayBreak()) {
-            return region.region.toLowerCase().includes("lagos");
-          }
-          return true;
-        })
-        .map((region) => (
+      {regions.map((region) => (
           <option
             key={region.region}
             value={region.region}
