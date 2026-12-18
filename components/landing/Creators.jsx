@@ -1,6 +1,7 @@
 "use client";
 
 import { Reveal } from "@/components/motion/Reveal";
+import ChristmasLights from "@/components/ChristmasLights";
 import { useState, useRef, useEffect, useCallback } from "react";
 import dynamic from "next/dynamic";
 import { AnimatePresence } from "framer-motion";
@@ -242,7 +243,8 @@ export default function Creators() {
   }, [goTo]);
 
   return (
-    <section ref={sectionRef} className="w-full bg-[#082C17] py-10 md:py-24 overflow-hidden text-white font-sans">
+    <section ref={sectionRef} className="relative w-full bg-[#082C17] pt-16 pb-10 md:pt-28 md:pb-24 overflow-hidden text-white font-sans">
+      <ChristmasLights />
       <style>{`
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

@@ -12,6 +12,7 @@ import { isValidEmail, isValidPhone } from "@/lib/sanitize";
 import { useMetaPixelEvent } from "@/hooks/useMetaPixelEvent";
 import { useCookieConsent } from "@/context/CookieConsentContext";
 import { getGAClientId } from "@/lib/analytics/gaClientId";
+import { useHolidayCheckout } from "@/components/cart/HolidayCheckoutGate";
 import ModalShell from "./ModalShell";
 import StepIndicator from "./StepIndicator";
 import { ContactStep, DeliveryStep, ReviewStep } from "./steps";
@@ -250,6 +251,8 @@ export default function CheckoutModal({ onClose, buyNowItem }) {
     setSubmitting(false);
   };
 
+  const { startCheckout: startHolidayCheckout, holidayGate } = useHolidayCheckout(handlePlaceOrder);
+
   const footer = (
     <div className="flex gap-3">
       {step > 1 && (
@@ -272,7 +275,7 @@ export default function CheckoutModal({ onClose, buyNowItem }) {
       ) : (
         <button
           type="button"
-          onClick={handlePlaceOrder}
+          onClick={startHolidayCheckout}
           disabled={submitting}
           className="flex h-[52px] flex-1 items-center justify-center gap-2 rounded-full bg-forest text-[15px] font-semibold text-white transition-colors hover:bg-black disabled:cursor-not-allowed disabled:opacity-60"
         >
@@ -312,6 +315,7 @@ export default function CheckoutModal({ onClose, buyNowItem }) {
           }}
         />
       )}
+      {holidayGate}
     </ModalShell>
   );
 }

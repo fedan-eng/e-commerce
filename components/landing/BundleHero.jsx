@@ -15,6 +15,7 @@ import { ArrowRight } from "lucide-react";
 import { animate, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { formatAmount } from "@/lib/utils";
 import { bundlePieceCount } from "@/lib/bundles";
+import ChristmasDecor from "./ChristmasDecor";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -79,7 +80,10 @@ export default function BundleHero({ bundle, priority = false, active = true }) 
   const pieces = count > 1 ? count : null;
   const original = bundle.originalPrice > bundle.price ? bundle.originalPrice : null;
   const Heading = priority ? motion.h1 : motion.h2;
-  const art = bundle.heroImage || bundle.image; // the slide art, else the card art
+  // Bump this whenever you replace an image on Cloudflare under the same name
+  const ART_VERSION = 3;
+  const rawArt = bundle.heroImage || bundle.image; // the slide art, else the card art
+  const art = rawArt && `${rawArt}${rawArt.includes("?") ? "&" : "?"}v=${ART_VERSION}`;
   const state = active || still ? "show" : "hide";
 
   // Desktop: the art leans towards the mouse
@@ -106,6 +110,7 @@ export default function BundleHero({ bundle, priority = false, active = true }) 
 
   return (
     <div ref={ref} onMouseMove={onMove} onMouseLeave={onLeave} className="relative isolate h-full w-full overflow-hidden bg-[#0b3d4a]">
+      <ChristmasDecor />
       {/* Phone: the art is the whole slide */}
       <motion.div className="relative aspect-[1127/1396] w-full md:hidden" {...artIn}>
         {art && <Image src={art} alt="" fill priority={priority} sizes="100vw" className="select-none object-cover object-bottom" />}
@@ -129,7 +134,7 @@ export default function BundleHero({ bundle, priority = false, active = true }) 
 
       <div className="absolute inset-0 z-10 mx-auto flex w-full max-w-[1280px] md:relative md:grid md:min-h-[560px] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center md:gap-8 md:px-10 lg:min-h-[640px] lg:px-16">
         {/* Copy */}
-        <motion.div className="w-full px-5 pt-6 sm:px-8 sm:pt-10 md:px-0 md:py-16" variants={copy} initial="hide" animate={state}>
+        <motion.div className="w-full px-5 pt-12 sm:px-8 sm:pt-14 md:px-0 md:py-16" variants={copy} initial="hide" animate={state}>
           <motion.span
             variants={pop}
             className="relative inline-flex items-center gap-1.5 rounded-full bg-[#e5252c] px-3.5 py-1.5 text-xs font-semibold text-white shadow-md md:text-sm"
