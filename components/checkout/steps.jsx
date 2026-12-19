@@ -11,7 +11,6 @@ import { isBlackFridayLive } from "@/lib/blackFriday";
 import { BlackFridayStrip, FlashDealPill, GiftRow } from "@/components/cart/FlashDealParts";
 import { RegionField, TextAreaField, TextField } from "./formFields";
 import { DELIVERY_OPTIONS, deliveryFeeFor, freeDeliveryBlock, optionsForRegion } from "./delivery";
-import { isHolidayBreak } from "@/components/cart/HolidayCheckoutGate";
 
 // ─── Step 1 ───────────────────────────────────────────────────────────────────
 
@@ -105,12 +104,11 @@ function DeliveryOption({ option, selected, blocked, fee, regionChosen, onSelect
 export function DeliveryStep({ form, subTotal, promoCode, hasBundle = false }) {
   const [noteOpen, setNoteOpen] = useState(Boolean(form.values.orderNote));
   const { region, deliveryType } = form.values;
-  const isHoliday = isHolidayBreak();
 
   return (
     <div className="flex flex-col gap-4">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <RegionField form={form} holidayMode={isHoliday} />
+        <RegionField form={form} />
         <TextField form={form} name="city" label="City" required autoComplete="address-level2" placeholder="e.g. Ikeja" />
       </div>
       <TextField form={form} name="address" label="Delivery address" required autoComplete="street-address" placeholder="House number, street, landmark" />
