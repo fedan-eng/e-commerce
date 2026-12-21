@@ -16,7 +16,7 @@ export const DELIVERY_OPTIONS = [
     icon: Truck,
     title: "Regular interstate delivery",
     detail: isHolidayBreak()
-      ? "Paused until 12 January 2027. Orders placed now will dispatch on that date."
+      ? "Paused until 12 January 2027. Orders placed now will dispatch on 12th of January."
       : "5–7 working days, at the Jumia pickup station closest to you",
     link: { href: JUMIA_PICKUP_URL, label: "Browse pickup stations" },
     lagos: false,
