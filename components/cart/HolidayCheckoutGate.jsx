@@ -5,12 +5,7 @@
 //   const { startCheckout, holidayGate } = useHolidayCheckout(openCheckout);
 import { useState } from "react";
 import { createPortal } from "react-dom";
-
-// Lagos time (UTC+1). Closed from 18 Dec; normal again from the start of 12 Jan.
-const CLOSED_FROM = new Date("2026-12-14T00:00:00+01:00");
-const RESUMES_AT = new Date("2027-01-12T00:00:00+01:00");
-
-export const isHolidayBreak = (now = new Date()) => now >= CLOSED_FROM && now < RESUMES_AT;
+import { isHolidayBreak } from "@/lib/holiday";
 
 const primary = "w-full rounded-full bg-[#0A321B] px-5 py-3 text-[14px] font-semibold text-white hover:bg-black";
 const secondary = "w-full rounded-full border-[1.5px] border-[#0A321B] px-5 py-3 text-[14px] font-semibold text-[#0A321B] hover:bg-[#0A321B]/5";

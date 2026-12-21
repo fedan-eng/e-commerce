@@ -1,7 +1,7 @@
 // components/checkout/delivery.js — delivery options and fees used at checkout
 import { MapPin, Package, Truck, Zap } from "lucide-react";
 import { isBlackFridayLive } from "@/lib/blackFriday";
-import { isHolidayBreak } from "@/components/cart/HolidayCheckoutGate";
+import { isHolidayBreak } from "@/lib/holiday";
 
 export const FREE_DELIVERY_MIN_SUBTOTAL = 10000;
 
