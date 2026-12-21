@@ -1,6 +1,7 @@
 // components/checkout/delivery.js — delivery options and fees used at checkout
 import { MapPin, Package, Truck, Zap } from "lucide-react";
 import { isBlackFridayLive } from "@/lib/blackFriday";
+import { isHolidayBreak } from "@/components/cart/HolidayCheckoutGate";
 
 export const FREE_DELIVERY_MIN_SUBTOTAL = 10000;
 
@@ -14,7 +15,9 @@ export const DELIVERY_OPTIONS = [
     id: "Interstate",
     icon: Truck,
     title: "Regular interstate delivery",
-    detail: "5–7 working days, at the Jumia pickup station closest to you",
+    detail: isHolidayBreak()
+      ? "Paused until 12 January 2027. Orders placed now will dispatch on that date."
+      : "5–7 working days, at the Jumia pickup station closest to you",
     link: { href: JUMIA_PICKUP_URL, label: "Browse pickup stations" },
     lagos: false,
   },
